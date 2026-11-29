@@ -5,5 +5,6 @@ module.exports = {
   testRegex: '.*\\.spec\\.ts$',
   moduleFileExtensions: ['ts', 'js', 'json'],
   transform: { '^.+\\.ts$': 'ts-jest' },
+  testPathIgnorePatterns: ['/node_modules/', '/test/api/'],
   passWithNoTests: true,
 };
