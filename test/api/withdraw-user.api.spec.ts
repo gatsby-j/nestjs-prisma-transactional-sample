@@ -68,6 +68,12 @@ describe('DELETE /users/:id', () => {
     expect(await prisma.channelMember.findMany({ where: { userId: 'user' } })).toEqual([]);
   });
 
+  it('存在しないユーザーを退会させると 404 になる', async () => {
+    await request(app.getHttpServer() as App)
+      .delete('/users/nobody')
+      .expect(404);
+  });
+
   it('退会済みのユーザーをもう一度退会させると 409 になり、何も変わらない', async () => {
     await prisma.user.create({ data: { id: 'user', name: 'user', status: 'withdrawn' } });
 
