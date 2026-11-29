@@ -1,0 +1,42 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 集約: ユーザー
+model User {
+  id     String @id
+  name   String
+  status String // "active" | "withdrawn"
+
+  @@map("users")
+}
+
+// 集約: チャンネル。メンバーは Channel の一部として読み書きする
+model Channel {
+  id      String          @id
+  name    String
+  members ChannelMember[]
+
+  @@map("channels")
+}
+
+model ChannelMember {
+  channelId String  @map("channel_id")
+  userId    String  @map("user_id")
+  role      ChannelRole
+  channel   Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@id([channelId, userId])
+  @@map("channel_members")
+}
+
+enum ChannelRole {
+  owner
+  member
+}
